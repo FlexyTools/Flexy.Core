@@ -171,8 +171,8 @@ public class BindSourceDrawer : PropertyDrawer
 			foreach (var methodInfo in type.GetMethods( BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic ).Where( methodInfo => bindType.IsAssignableFrom( methodInfo.ReturnType )))
 			{
 				var isObsolete = methodInfo.IsDefined(typeof(ObsoleteAttribute));
-				var hasAttr = methodInfo.GetCustomAttribute<BindableAttribute>(true) == null;
-				if (isObsolete || onlyBindable && hasAttr)
+				var hasAttr = methodInfo.GetCustomAttribute<BindableAttribute>(true) != null;
+				if (isObsolete || onlyBindable && !hasAttr)
 					continue;
 			
 				if (onlyPublic && !methodInfo.IsPublic && !hasAttr)
