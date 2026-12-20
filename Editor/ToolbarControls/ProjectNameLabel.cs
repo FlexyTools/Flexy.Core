@@ -12,10 +12,7 @@ namespace Flexy.Core.Editor.ToolbarControls
 		[MainToolbarElement("Flexy/Project Name", defaultDockPosition = MainToolbarDockPosition.Left)]
 		public static MainToolbarElement CreateToolbarElement()
 		{
-			var type	= typeof(MainToolbarButton).Assembly.GetType("UnityEditor.Toolbars.MainToolbarCustom", true);
-			var element	= (MainToolbarElement)Activator.CreateInstance(type, (Func<VisualElement>)Creator);
-			
-			return element;
+			return UnityEditorTopToolbar.CreateCustomElement(Creator);
 		}
 		#else
 		static ProjectNameLabel(){ UnityEditorTopToolbar.AddIMGUIContainerToLeftPocket( "ProjectName", OnToolbarGUI, UnityEditorTopToolbar.EPlace.Center ); }

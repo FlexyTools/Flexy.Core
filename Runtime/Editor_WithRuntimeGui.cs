@@ -62,7 +62,7 @@ namespace Flexy.Core
         public  override	void	OnInspectorGUI		( )		{ }
         private				void	DrawRuntimeGui		( )		
         {
-	        if (targets.Length != 1 || !EditorApplication.isPlaying || !((MonoBehaviour)target).gameObject.scene.IsValid())
+	        if (targets.Length != 1 || !EditorApplication.isPlaying || target is not MonoBehaviour behaviour || !behaviour.gameObject.scene.IsValid())
 				return;	
          
 			var obj = target;

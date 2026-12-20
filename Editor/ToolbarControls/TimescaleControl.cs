@@ -11,10 +11,7 @@ public static class TimescaleControl
 	[MainToolbarElement("Flexy/Time Scale", defaultDockPosition = MainToolbarDockPosition.Middle)]
 	public static MainToolbarElement CreateToolbarElement	( )	
 	{
-		var type = typeof(MainToolbarButton).Assembly.GetType("UnityEditor.Toolbars.MainToolbarCustom", true);
-		var element = (MainToolbarElement)Activator.CreateInstance(type, (Func<VisualElement>)Creator);
-			
-		return element;
+		return UnityEditorTopToolbar.CreateCustomElement(Creator);
 	}
 	
 	private static VisualElement	Creator			( )		

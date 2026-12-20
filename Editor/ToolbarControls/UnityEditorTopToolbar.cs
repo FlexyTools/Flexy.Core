@@ -89,5 +89,18 @@ namespace Flexy.Core.Editor.ToolbarControls
 			Right
 		}
 	}
+	#else
+	internal static class UnityEditorTopToolbar
+	{
+		internal static UnityEditor.Toolbars.MainToolbarElement CreateCustomElement(Func<VisualElement> createElement)
+		{
+#if UNITY_6000_7_OR_NEWER
+			return new UnityEditor.Toolbars.MainToolbarCustomElement(createElement);
+#else
+			var type = typeof(UnityEditor.Toolbars.MainToolbarButton).Assembly.GetType("UnityEditor.Toolbars.MainToolbarCustom", true);
+			return (UnityEditor.Toolbars.MainToolbarElement)Activator.CreateInstance(type, (Func<VisualElement>)createElement);
+#endif
+		}
+	}
 	#endif
 }

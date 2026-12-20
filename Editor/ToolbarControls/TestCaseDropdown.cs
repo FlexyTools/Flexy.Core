@@ -1,4 +1,4 @@
-﻿using UnityEditor.SceneManagement;
+using UnityEditor.SceneManagement;
 #if UNITY_6000_3_OR_NEWER
 using UnityEditor.Toolbars;
 #endif
@@ -12,10 +12,7 @@ public static class TestCaseDropdown
 	[MainToolbarElement("Flexy/Test Cases", defaultDockPosition = MainToolbarDockPosition.Middle)]
 	public static MainToolbarElement CreateToolbarElement()
 	{
-		var type = typeof(MainToolbarButton).Assembly.GetType("UnityEditor.Toolbars.MainToolbarCustom", true);
-		var element = (MainToolbarElement)Activator.CreateInstance(type, (Func<VisualElement>)Creator);
-			
-		return element;
+		return UnityEditorTopToolbar.CreateCustomElement(Creator);
 	}
 #endif
 
